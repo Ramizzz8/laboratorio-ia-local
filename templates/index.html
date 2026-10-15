@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laboratorio de IA local</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
+  </head>
+  <body>
+    <div class="fondo" aria-hidden="true"></div>
+
+    <header class="cabecera">
+      <div class="marca">
+        <div class="logo">◆</div>
+        <div>
+          <h1>Laboratorio de IA local</h1>
+          <p>Modelos de lenguaje y búsqueda semántica ejecutándose en tu propio equipo</p>
+        </div>
+      </div>
+      <div class="estado" id="estado"><span class="punto"></span><span>Comprobando Ollama…</span></div>
+    </header>
+
+    <nav class="pestanas" role="tablist">
+      <button class="pestana activa" data-panel="chat" role="tab">💬 Chat</button>
+      <button class="pestana" data-panel="buscador" role="tab">🔎 Buscador semántico</button>
+      <button class="pestana" data-panel="saneador" role="tab">✨ Saneador de texto</button>
+    </nav>
+
+    <main>
+      <!-- ============ CHAT ============ -->
+      <section class="panel activo" id="chat">
+        <div class="chat-mensajes" id="mensajes">
+          <div class="bienvenida">
+            <h2>¿En qué te ayudo?</h2>
+            <p>Conversa con <code>{{ modelo }}</code>. Todo se procesa en local, sin enviar datos a internet.</p>
+            <div class="sugerencias">
+              <button>Explícame qué es una API REST con un ejemplo</button>
+              <button>Dame 3 ideas de proyectos para aprender Python</button>
+              <button>¿Qué diferencia hay entre let y const en JavaScript?</button>
+            </div>
+          </div>
+        </div>
+        <form class="chat-entrada" id="form-chat">
+          <textarea id="texto-chat" rows="1" placeholder="Escribe un mensaje…  (Enter para enviar, Shift+Enter nueva línea)"></textarea>
+          <button class="boton" type="submit" id="enviar-chat">Enviar</button>
+        </form>
+      </section>
+
+      <!-- ============ BUSCADOR ============ -->
+      <section class="panel" id="buscador">
+        <form class="busqueda" id="form-buscar">
+          <input id="consulta" placeholder="Pregunta algo sobre desarrollo web…  p. ej. ¿cómo evito que me hackeen el login?" autocomplete="off" />
+          <button class="boton" type="submit">Buscar</button>
+        </form>
+        <div class="opciones-busqueda">
+          <label class="interruptor"><input type="checkbox" id="usar-rag" checked /> <span>Responder con IA usando los resultados (RAG)</span></label>
+          <span class="tenue" id="info-indice"></span>
+        </div>
+
+        <article class="respuesta-rag oculto" id="respuesta-rag">
+          <h3>Respuesta</h3>
+          <div class="contenido" id="texto-rag"></div>
+        </article>
+
+        <div id="resultados" class="resultados">
+          <p class="tenue centrado">La búsqueda es por <strong>significado</strong>, no por palabras exactas: prueba a preguntar con tus propias palabras.</p>
+        </div>
+      </section>
+
+      <!-- ============ SANEADOR ============ -->
+      <section class="panel" id="saneador">
+        <p class="tenue">Pega la transcripción automática de un vídeo o audio (sin puntos ni comas) y la IA la convertirá en párrafos legibles, resaltando las ideas clave.</p>
+        <div class="dos-columnas">
+          <div class="caja">
+            <div class="caja-cabecera">
+              <span>Texto original</span>
+              <button class="enlace" type="button" id="ejemplo-saneador">Cargar ejemplo</button>
+            </div>
+            <textarea id="texto-sucio" placeholder="pega aquí el texto…"></textarea>
+          </div>
+          <div class="caja">
+            <div class="caja-cabecera"><span>Texto saneado</span><button class="enlace" type="button" id="copiar">Copiar</button></div>
+            <div class="contenido" id="texto-limpio"><p class="tenue">El resultado aparecerá aquí.</p></div>
+          </div>
+        </div>
+        <button class="boton" id="sanear">✨ Sanear texto</button>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
